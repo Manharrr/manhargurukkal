@@ -20,7 +20,6 @@ A clean, responsive, editorial-style software engineering portfolio for **Manhar
 ```text
 .
 ├── public/
-│   ├── 404.html                         # SPA fallback for GitHub Pages static routing
 │   ├── favicon.svg                      # Geometric M monogram favicon
 │   ├── Manhar-Gurukkal-CK-Resume.pdf    # Served resume PDF for preview and download
 │   ├── robots.txt                       # Search engine crawler directives
@@ -96,11 +95,8 @@ VITE_EMAILJS_SERVICE_ID=your_emailjs_service_id
 VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
 
-# '/' for Vercel/root domains or '/manhargurukkal/' for GitHub Pages project hosting
-VITE_BASE_PATH=/
-
-# Optional canonical domain URL after deployment (e.g. https://manhargurukkal.dev)
-VITE_SITE_URL=
+# Optional canonical domain URL (defaults to https://manhargurukkalck.vercel.app)
+VITE_SITE_URL=https://manhargurukkalck.vercel.app
 ```
 
 ---
@@ -159,17 +155,12 @@ Edit `SKILL_CATEGORIES` and `ENGINEERING_NOTES` in `src/data/skillsAndNotes.ts`.
 
 ---
 
-## Production Deployment
+## Production Deployment (Vercel)
 
-### Option A: Vercel (Recommended)
-1. Import the GitHub repository into Vercel (`Framework Preset: Vite`).
-2. Set environment variables (`VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`, and `VITE_SITE_URL`).
-3. `vercel.json` automatically rewrites `/projects/*` routes cleanly to `index.html`.
-4. After deployment, update `public/sitemap.xml` and `public/robots.txt` with your production domain.
-
-### Option B: GitHub Pages
-1. Build with `VITE_BASE_PATH=/manhargurukkal/` (or set in a GitHub Actions workflow using repository secrets for `VITE_EMAILJS_*`).
-2. Deploy the `dist/` directory using `actions/deploy-pages`. `public/404.html` and `index.html` include clean SPA route restoration for `/projects/*` paths.
+1. Import or link the repository in Vercel (`framework: "vite"`, `outputDirectory: "dist"` are explicitly configured in `vercel.json`).
+2. Set environment variables (`VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`, and optionally `VITE_SITE_URL`).
+3. `vercel.json` handles clean SPA rewrites to `/index.html` for `/projects/*` routes.
+4. Deploy with `vercel --prod` or via Git push to `main`.
 
 ---
 

@@ -11,10 +11,9 @@ import { ProjectCaseStudyPage } from './pages/ProjectCaseStudyPage';
 export function App() {
   const { theme, toggleTheme } = useTheme();
   const [resumeOpen, setResumeOpen] = useState(false);
-  const basename = import.meta.env.BASE_URL === '/' ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '');
 
   return (
-    <BrowserRouter basename={basename}>
+    <BrowserRouter>
       <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-primary)]">
         <Navbar
           theme={theme}

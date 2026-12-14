@@ -6,7 +6,9 @@ interface MetaOptions {
   path?: string;
 }
 
-const SITE_URL = (import.meta.env.VITE_SITE_URL ?? '').trim().replace(/\/$/, '');
+const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://manhargurukkalck.vercel.app')
+  .trim()
+  .replace(/\/$/, '');
 
 export function useDocumentMeta({ title, description, path = '/' }: MetaOptions) {
   useEffect(() => {

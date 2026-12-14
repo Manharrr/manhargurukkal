@@ -76,6 +76,16 @@ describe('Portfolio App integration', () => {
     }
   });
 
+  it('preserves legitimate query parameters and handles malformed legacy URLs without redirecting', () => {
+    window.history.pushState({}, '', '/?utm_source=linkedin&ref=portfolio');
+    render(<App />);
+    expect(window.location.search).toBe('?utm_source=linkedin&ref=portfolio');
+    expect(screen.getByRole('heading', { name: /Manhar Gurukkal CK\./i })).toBeInTheDocument();
+
+    window.history.pushState({}, '', '/?/projects/trackflow-ai&~and~/');
+    expect(window.location.search).toBe('?/projects/trackflow-ai&~and~/');
+  });
+
   it('validates contact form, prevents duplicate in-flight submits, preserves values on failure, and clears on success', async () => {
     render(<App />);
 

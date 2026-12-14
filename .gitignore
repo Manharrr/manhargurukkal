@@ -9,6 +9,11 @@ dist-ssr/
 .env
 .env.local
 .env.*.local
+.env*
+!.env.example
+
+# Vercel local state
+.vercel/
 
 # Logs and caches
 *.log
@@ -20,6 +25,3 @@ coverage/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
-
-.vercel
-.env*

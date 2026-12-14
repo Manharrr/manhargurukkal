@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update with your production domain once deployed, e.g.:
-# Sitemap: https://manharrr.github.io/manhargurukkal/sitemap.xml
+Sitemap: https://manhargurukkalck.vercel.app/sitemap.xml
