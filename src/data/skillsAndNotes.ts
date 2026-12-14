@@ -1,0 +1,223 @@
+import type { EngineeringNoteTopic, SkillCategory } from '../types/portfolio';
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: 'languages',
+    title: 'Programming Languages',
+    group: 'backend',
+    description: 'Core application languages used across backend services, typed frontends, and database queries.',
+    items: [
+      { name: 'Python', level: 'practical' },
+      { name: 'JavaScript', level: 'practical' },
+      { name: 'TypeScript', level: 'practical' },
+      { name: 'SQL', level: 'practical' },
+    ],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    group: 'frontend',
+    description: 'Component systems, server-rendered React apps, responsive styling, and predictable state.',
+    items: [
+      { name: 'React.js', level: 'practical' },
+      { name: 'Next.js', level: 'practical' },
+      { name: 'HTML5', level: 'practical' },
+      { name: 'CSS3', level: 'practical' },
+      { name: 'Tailwind CSS', level: 'practical' },
+      { name: 'Redux Toolkit', level: 'practical' },
+      { name: 'React Router', level: 'practical' },
+      { name: 'Bootstrap', level: 'foundational' },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend Development',
+    group: 'backend',
+    description: 'API design, ORM modeling, real-time sockets, and dedicated Python microservices.',
+    items: [
+      { name: 'Django', level: 'practical' },
+      { name: 'Django REST Framework', level: 'practical' },
+      { name: 'REST APIs', level: 'practical' },
+      { name: 'Django ORM', level: 'practical' },
+      { name: 'FastAPI', level: 'practical' },
+      { name: 'Django Channels', level: 'foundational' },
+    ],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    group: 'backend',
+    description: 'Relational schema design, vector extensions for semantic retrieval, and query tuning.',
+    items: [
+      { name: 'PostgreSQL', level: 'practical' },
+      { name: 'Database Design', level: 'practical' },
+      { name: 'PostgreSQL pgvector', level: 'foundational' },
+      { name: 'Query Optimisation', level: 'foundational' },
+      { name: 'SQLite', level: 'practical' },
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'AI Engineering',
+    group: 'ai-async',
+    description: 'Retrieval pipelines connecting internal operational documents with grounded LLM responses.',
+    items: [
+      { name: 'Retrieval-Augmented Generation', level: 'practical' },
+      { name: 'Document Chunking', level: 'practical' },
+      { name: 'Embeddings', level: 'practical' },
+      { name: 'Vector Similarity Search', level: 'foundational' },
+      { name: 'Gemini LLM', level: 'practical' },
+      { name: 'Context-Aware Chatbots', level: 'practical' },
+    ],
+  },
+  {
+    id: 'security',
+    title: 'Authentication & Security',
+    group: 'cloud-tools',
+    description: 'Multi-factor authentication, token rotation, OAuth login, and role-based access enforcement.',
+    items: [
+      { name: 'JWT (Access & Refresh Tokens)', level: 'practical' },
+      { name: 'RBAC & Role-Based Permissions', level: 'practical' },
+      { name: 'Google OAuth', level: 'practical' },
+      { name: 'Twilio Verify OTP', level: 'practical' },
+      { name: 'MFA', level: 'foundational' },
+    ],
+  },
+  {
+    id: 'architecture',
+    title: 'Software Architecture',
+    group: 'backend',
+    description: 'Tenant-isolated data models, decoupled service boundaries, and shared monorepo codebases.',
+    items: [
+      { name: 'Multi-Tenant SaaS', level: 'practical' },
+      { name: 'Schema-Based Tenancy', level: 'practical' },
+      { name: 'Tenant Isolation', level: 'practical' },
+      { name: 'Subdomain-Based Tenant Resolution', level: 'practical' },
+      { name: 'Monorepo Architecture', level: 'practical' },
+      { name: 'Multi-Service Architecture', level: 'foundational' },
+      { name: 'Microservices Fundamentals', level: 'foundational' },
+    ],
+  },
+  {
+    id: 'async',
+    title: 'Background Processing & Real-Time',
+    group: 'ai-async',
+    description: 'Offloading heavy tasks, cron-like schedules, queue brokers, and live event streams.',
+    items: [
+      { name: 'Celery', level: 'practical' },
+      { name: 'Celery Beat', level: 'practical' },
+      { name: 'AWS SQS', level: 'foundational' },
+      { name: 'Django Channels', level: 'foundational' },
+      { name: 'WebSockets', level: 'foundational' },
+    ],
+  },
+  {
+    id: 'cloud',
+    title: 'Cloud & DevOps',
+    group: 'cloud-tools',
+    description: 'Containerized deployments, reverse proxies, application servers, and cloud infrastructure.',
+    items: [
+      { name: 'Docker & Docker Compose', level: 'practical' },
+      { name: 'Vercel', level: 'practical' },
+      { name: 'Cloudinary', level: 'practical' },
+      { name: 'Gunicorn', level: 'practical' },
+      { name: 'AWS EC2', level: 'foundational' },
+      { name: 'AWS S3', level: 'foundational' },
+      { name: 'AWS RDS', level: 'foundational' },
+      { name: 'AWS ECR', level: 'foundational' },
+      { name: 'Caddy', level: 'foundational' },
+      { name: 'Daphne', level: 'foundational' },
+    ],
+  },
+  {
+    id: 'testing',
+    title: 'Testing & Validation',
+    group: 'frontend',
+    description: 'Runtime schema enforcement, component verification, API inspection, and debugging.',
+    items: [
+      { name: 'Zod', level: 'practical' },
+      { name: 'Frontend Debugging', level: 'practical' },
+      { name: 'API Testing', level: 'practical' },
+      { name: 'Unit Testing', level: 'foundational' },
+      { name: 'White-Box Testing', level: 'foundational' },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Development Tools',
+    group: 'cloud-tools',
+    description: 'Version control workflows, collaborative reviews, and API client tooling.',
+    items: [
+      { name: 'Git', level: 'practical' },
+      { name: 'GitHub', level: 'practical' },
+      { name: 'VS Code', level: 'practical' },
+      { name: 'Postman', level: 'practical' },
+    ],
+  },
+];
+
+export const ENGINEERING_NOTES: EngineeringNoteTopic[] = [
+  {
+    id: 'multi-tenant-saas',
+    index: '01',
+    title: 'Understanding Multi-Tenant SaaS Architecture',
+    category: 'Backend Architecture',
+    summary:
+      'Comparing shared-schema vs PostgreSQL schema-per-tenant isolation, subdomain middleware resolution, and migration safety.',
+    status: 'Upcoming',
+  },
+  {
+    id: 'rag-real-world',
+    index: '02',
+    title: 'How RAG Works in Real-World Applications',
+    category: 'AI Engineering',
+    summary:
+      'Designing document chunking strategies, embedding pipelines, pgvector similarity queries, and tenant-scoped context boundaries.',
+    status: 'Upcoming',
+  },
+  {
+    id: 'drf-vs-fastapi',
+    index: '03',
+    title: 'Django REST Framework vs FastAPI',
+    category: 'Python Backends',
+    summary:
+      'Choosing between batteries-included ORM workflows and high-throughput async microservices when splitting AI workloads.',
+    status: 'Upcoming',
+  },
+  {
+    id: 'scalable-ecommerce-frontends',
+    index: '04',
+    title: 'Building Scalable E-Commerce Frontends',
+    category: 'Frontend Architecture',
+    summary:
+      'Structuring nested category navigation, variant selectors, guest-to-auth bag merging, and Zod-validated checkout forms.',
+    status: 'Upcoming',
+  },
+  {
+    id: 'jwt-otp-mfa',
+    index: '05',
+    title: 'Understanding JWT, OTP, and MFA',
+    category: 'Security',
+    summary:
+      'Securing tenant-aware sessions with short-lived access tokens, rotating refresh tokens, Twilio Verify OTP, and RBAC.',
+    status: 'Upcoming',
+  },
+  {
+    id: 'monorepo-architecture',
+    index: '06',
+    title: 'Why Monorepo Architecture Is Useful',
+    category: 'Engineering Workflow',
+    summary:
+      'Sharing TypeScript contracts, validation schemas, and UI primitives cleanly across storefront and admin applications.',
+    status: 'Upcoming',
+  },
+  {
+    id: 'celery-aws-sqs',
+    index: '07',
+    title: 'Asynchronous Processing Using Celery and AWS SQS',
+    category: 'Distributed Systems',
+    summary:
+      'Moving heavy notifications, billing hooks, and periodic Celery Beat jobs off the request-response cycle reliably.',
+    status: 'Upcoming',
+  },
+];
